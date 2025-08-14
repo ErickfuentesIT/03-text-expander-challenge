@@ -37,23 +37,33 @@ export default function App() {
 
 function TextExpander({
   children,
+  className,
+  collapsedNumWords = 10,
   expandButtonText = "Show more",
   collapseButtonText = "Show less",
   expanded = false,
-  buttonColor = "#000000",
+  buttonColor = "#1f09cd",
 }) {
   const [isExpanded, setIsExpandend] = useState(expanded);
+  const [description, setDescription] = useState(() =>
+    expanded
+      ? children
+      : children.split(" ").slice(0, collapsedNumWords).join(" ")
+  );
 
   function handleExpanded(stringToSplit, separator) {
     setIsExpandend(!isExpanded);
-    const newString = stringToSplit.split(separator);
-    //console.log(newString);
-    newString.slice(0, 19).map((word) => console.log(word));
+    isExpanded
+      ? setDescription(
+          stringToSplit.split(separator).slice(0, collapsedNumWords).join(" ")
+        )
+      : setDescription(children);
   }
 
   return (
-    <div className="box">
-      {children}...
+    <div className={className}>
+      {description}
+      {isExpanded ? " " : "... "}
       <span
         style={{ color: buttonColor, cursor: "pointer" }}
         onClick={() => handleExpanded(children, " ")}
