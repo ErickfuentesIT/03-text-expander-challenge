@@ -44,18 +44,19 @@ function TextExpander({
 }) {
   const [isExpanded, setIsExpandend] = useState(expanded);
 
-  function handleExpanded() {
+  function handleExpanded(stringToSplit, separator) {
     setIsExpandend(!isExpanded);
+    const newString = stringToSplit.split(separator);
+    //console.log(newString);
+    newString.slice(0, 19).map((word) => console.log(word));
   }
-
-  function splitString(stringToSplit, separator) {}
 
   return (
     <div className="box">
       {children}...
       <span
         style={{ color: buttonColor, cursor: "pointer" }}
-        onClick={handleExpanded}
+        onClick={() => handleExpanded(children, " ")}
       >
         {isExpanded ? collapseButtonText : expandButtonText}
       </span>
